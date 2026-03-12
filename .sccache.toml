@@ -1,0 +1,7 @@
+# https://github.com/mozilla/sccache/blob/main/docs/Configuration.md
+
+[cache.disk]
+size = 26843545600 # 25 GiB
+
+[cache.disk.preprocessor_cache_mode]
+use_preprocessor_cache_mode = true

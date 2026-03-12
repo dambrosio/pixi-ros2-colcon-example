@@ -1,0 +1,17 @@
+# https://colcon.readthedocs.io/en/released/user/configuration.html#defaults-yaml
+
+build:
+  symlink-install: true
+  mixin:
+    - compile-commands
+    - ninja
+    - rel-with-deb-info
+    - sccache
+  event-handlers:
+    - status+
+    - summary+
+
+test:
+  event-handlers:
+    - status+
+    - summary+

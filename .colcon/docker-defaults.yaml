@@ -1,0 +1,12 @@
+# https://colcon.readthedocs.io/en/released/user/configuration.html#defaults-yaml
+
+build:
+  symlink-install: false
+  install-base: /app/tarp
+  cmake-args:
+    - -DCMAKE_C_COMPILER_LAUNCHER=sccache
+    - -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+    - -G Ninja
+  event-handlers:
+    - status+
+    - summary+

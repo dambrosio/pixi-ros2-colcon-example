@@ -1,0 +1,97 @@
+[workspace]
+name = "pixi_ros2_colcon_example"
+version = "0.0.0"
+channels = [
+  "https://prefix.dev/conda-forge",
+  "https://prefix.dev/pixi-build-backends",
+  "https://prefix.dev/robostack-jazzy",
+]
+platforms = ["linux-64"]
+preview = ["pixi-build"]
+
+[environments]
+# In a perfect world runtime could overlay default(core) environment to optimize docker layers
+# for dependencies that rarely change (core) from package specific dependencies (runtime)
+default = { features = ["core"],            solve-group = "main" }
+runtime = { features = ["core", "runtime"], solve-group = "main" }
+dev     = { features = ["core", "dev"],     solve-group = "main" }
+
+[feature.core.dependencies]
+# Minimal exec_depends from ros-core variant
+# https://github.com/ros2/variants/blob/jazzy/ros_core/package.xml
+ros-jazzy-class-loader = "*"
+ros-jazzy-launch = "*"
+ros-jazzy-launch-ros = "*"
+ros-jazzy-launch-testing-ros = "*"
+ros-jazzy-launch-xml = "*"
+ros-jazzy-launch-yaml = "*"
+ros-jazzy-pluginlib = "*"
+ros-jazzy-rcl-lifecycle = "*"
+ros-jazzy-rclcpp-action = "*"
+ros-jazzy-rclcpp-lifecycle = "*"
+ros-jazzy-rclpy = "*"
+ros-jazzy-ros2launch = "*"
+ros-jazzy-ros2run = "*"
+ros-jazzy-rosidl-default-runtime = "*"
+
+[feature.runtime.dependencies]
+# Duplicated from my_test_pkg package.xml for testing
+ros-jazzy-octomap-msgs = "*"
+ros-jazzy-rclcpp = "*"
+ros-jazzy-std-msgs = "*"
+
+[feature.dev.dev]
+# dev environment dev table
+# https://github.com/prefix-dev/pixi/issues/4721
+# https://github.com/prefix-dev/pixi/pull/4778
+ros-jazzy-my-test-pkg = { path = "src/my_test_pkg" }
+
+[feature.dev.dependencies]
+colcon-common-extensions = "*"
+colcon-mixin = "*"
+colcon-notification = "*"
+colcon-output = "*"
+compilers = "*"
+curl = "*"
+ninja = "*"
+ros-jazzy-ament-cmake = "*"
+ros-jazzy-ament-cmake-auto = "*"
+ros-jazzy-ament-cmake-gmock = "*"
+ros-jazzy-ament-cmake-gtest = "*"
+ros-jazzy-ament-cmake-pytest = "*"
+ros-jazzy-ament-cmake-ros = "*"
+ros-jazzy-ament-index-cpp = "*"
+ros-jazzy-ament-index-python = "*"
+ros-jazzy-launch-testing = "*"
+ros-jazzy-launch-testing-ament-cmake = "*"
+ros-jazzy-ros2cli-common-extensions = "*"
+ros-jazzy-rosidl-default-generators = "*"
+sccache = "*"
+
+[feature.dev.pypi-dependencies]
+hadolint-coatl = "*"
+shellcheck-py = "*"
+shfmt-py = "*"
+
+[feature.dev.activation]
+# Activate the colcon install setup file
+scripts = ["scripts/activate_install.sh"]
+
+[tasks.build]
+cmd = "colcon build"
+description = "Build all packages with colcon"
+default-environment = "dev"
+
+[tasks.build-verbose]
+cmd = "colcon build --event-handlers console_cohesion+"
+description = "Build all packages with colcon and output grouped per package"
+default-environment = "dev"
+
+[tasks.clean]
+cmd = "rm -rf build/ install/ log/"
+description = "Remove colcon build artifacts"
+
+[tasks.setup-mixins]
+cmd = "colcon mixin add default https://raw.githubusercontent.com/colcon/colcon-mixin-repository/master/index.yaml && colcon mixin update default"
+description = "Register and use the default colcon mixin repository"
+default-environment = "dev"
